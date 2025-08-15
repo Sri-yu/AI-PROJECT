@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <title>Aadhar Verifier</title>
+
+  <!-- slider stylesheet -->
+  <!-- slider stylesheet -->
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap.css') }}" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet" />
+  <!-- Custom styles for this template -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+</head>
+<style>
+    body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+           
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+
+        .container1 {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            width: 720px;
+            margin-left: 410px;
+            text-align: center;
+            color: #000;
+        }
+
+        h2, h3 {
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        input[type="file"] {
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .nav {
+            background-color: #000;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        .nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s;
+        }
+
+        button:hover {
+            background: #333;
+            transform: scale(1.05);
+        }
+
+        video {
+            border: 2px solid #000;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+            width: 100%;
+            max-width: 640px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #111;
+        }
+</style>
+<body>
+  <div class="hero_area">
+    <!-- header section strats -->
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="#">
+            <span>
+                Aadhar Verifier
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="d-flex ml-auto flex-column flex-lg-row align-items-center">
+              <ul class="navbar-nav  ">
+                <li class="nav-item ">
+                  <a class="nav-link" href="/">Home <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item ">
+                  <a class="nav-link" href="#"> About </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/login"> Login</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/register"> Sign Up</a>
+                </li>
+              </ul>
+              <div class="user_option">
+                <form class="form-inline my-2 my-lg-0 ml-0 ml-lg-4 mb-3 mb-lg-0">
+                  <button class="btn  my-2 my-sm-0 nav_search-btn" type="submit"></button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+
+  <!-- about section -->
+
+  <section class="about_section layout_padding">
+    
+    <div class="container1" style="margin-top: 20px;">
+        <div class="nav" style="padding-left: 70px;margin-bottom: 40px;">
+            <a href="/predict2">Aadhaar Number Verification</a> |
+            <a href="#">Aadhaar Face Verification</a>
+        </div>
+        <h2>Aadhaar Card Face Verification</h2>
+
+        <form id="upload-form" enctype="multipart/form-data">
+            <label>Upload Aadhaar Card Image:</label>
+            <input type="file" name="aadhar_image" accept="image/*" required>
+            <button type="submit">Start Verification</button>
+        </form>
+
+        
+        <video id="video" width="640" height="480" autoplay></video>
+        <canvas id="canvas" style="display: none;"></canvas>
+
+        <h3 id="result"></h3>
+    </div>
+  </section>
+  <!-- end about section -->
+
+ 
+
+  <!-- footer section -->
+  <section class="container-fluid footer_section" style="margin-top: 70px;">
+    <p>
+      &copy; 2025 All Rights Reserved By
+      <a href="https://html.design/">Aadhar Verifier</a>
+    </p>
+  </section>
+  <!-- footer section -->
+
+  <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js">
+  </script>
+  <!-- owl carousel script 
+    -->
+  <script type="text/javascript">
+    $(".owl-carousel").owlCarousel({
+      loop: true,
+      margin: 0,
+      navText: [],
+      center: true,
+      autoplay: true,
+      autoplayHoverPause: true,
+      responsive: {
+        0: {
+          items: 1
+        },
+        1000: {
+          items: 3
+        }
+      }
+    });
+  </script>
+  <script>
+    const form = document.getElementById("upload-form");
+    const result = document.getElementById("result");
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const context = canvas.getContext("2d");
+
+    let streamStarted = false;
+    let stream = null;
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        result.innerText = "Requesting webcam access...";
+
+        if (!streamStarted) {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then((s) => {
+                    stream = s;
+                    video.srcObject = stream;
+                    video.style.display = "block";
+                    streamStarted = true;
+                    startCapture();
+                })
+                .catch((err) => {
+                    alert("Webcam access denied: " + err.message);
+                    result.innerText = "❌ Webcam access denied.";
+                });
+        } else {
+            startCapture();
+        }
+    });
+
+    function startCapture() {
+        result.innerText = "Capturing webcam image in 10 seconds...";
+
+        setTimeout(() => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob((blob) => {
+                const formData = new FormData(form);
+                formData.append('webcam_image', blob, 'webcam.jpg');
+
+                result.innerText = "Verifying...";
+
+                fetch("/verify", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        if (data.match) {
+                            result.innerText = "✅ Match Found! Confidence: " + data.confidence;
+                        } else {
+                            result.innerText = "❌ Face does not match! Confidence: " + data.confidence;
+                        }
+                    } else {
+                        result.innerText = "❌ Error: " + data.reason;
+                    }
+
+                    if (stream) {
+                        stream.getTracks().forEach(track => track.stop());
+                        video.style.display = "none";
+                        streamStarted = false;
+                        stream = null;
+                    }
+
+                })
+                .catch(err => {
+                    result.innerText = "❌ Error occurred: " + err.message;
+                    if (stream) {
+                        stream.getTracks().forEach(track => track.stop());
+                        video.style.display = "none";
+                        streamStarted = false;
+                        stream = null;
+                    }
+                });
+
+            }, 'image/jpeg');
+        }, 10000);
+    }
+</script>
+  <!-- end owl carousel script -->
+</body>
+
+</html>
+
